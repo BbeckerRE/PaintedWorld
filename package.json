@@ -1,0 +1,24 @@
+{
+  "name": "paintedworld",
+  "version": "1.0.0",
+  "description": "Fantasy Map Building Tool",
+  "main": "map.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BbeckerRE/PaintedWorld.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/BbeckerRE/PaintedWorld/issues"
+  },
+  "homepage": "https://github.com/BbeckerRE/PaintedWorld#readme",
+  "dependencies": {
+    "express": "^5.1.0",
+    "node": "^20.19.2"
+  }
+}
