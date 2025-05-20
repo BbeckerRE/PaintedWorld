@@ -49,11 +49,11 @@ canvas {
 }
 
 #tileWater {
-    background-color: #1e42e1; /* Water tile color */
+    background-color: #1e42e1;
 }
 
 #tileSand {
-    background-color: #c2a85c; /* Sand tile color */
+    background-color: #c2a85c;
 }
 
 #tileRock {
