@@ -44,7 +44,7 @@ tilePalette.addEventListener('mousedown', event => {
 });
 
 
-
+// Initializes the map Array
 const mapArray = () => {
     for (let i = 0; i < 25; i++) {
         let row = new Array(25).fill(null);
@@ -54,7 +54,7 @@ const mapArray = () => {
 
 mapArray();
 
-
+// Functionality for clicking tiles, placing them on the canvas, && erasing.
 canvas.addEventListener('mousedown', event => {
         let rect = canvas.getBoundingClientRect();
         let x = (event.clientX - rect.left) / tileSize;

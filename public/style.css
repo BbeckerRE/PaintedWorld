@@ -18,6 +18,11 @@ h1 {
   text-align: center;
 }
 
+h3.eraser, h3.tilePalette {
+  text-decoration: underline;
+  text-align: center;
+}
+
 .mapContainer {
   display: flex;
   flex-direction: row;
