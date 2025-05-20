@@ -7,7 +7,15 @@
 </head>
 <body>
     <h1>The Painted World</h1>
-    <canvas id="mapCanvas" width="1000" height="1000"></canvas>
+    <div class="mapContainer">
+        <div id="tilePalette">
+            <div class="tile" id="tileGrass"></div>
+            <div class="tile" id="tileWater"></div>
+            <div class="tile" id="tileSand"></div>
+            <div class="tile" id="tileRock"></div>
+        </div>
+        <canvas id="mapCanvas" width="1000" height="1000"></canvas>
+    </div>
     <script src="map.js"></script>
 </body>
 </html>

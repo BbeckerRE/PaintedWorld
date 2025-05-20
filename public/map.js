@@ -2,7 +2,6 @@ const map = [];
 const tileSize = 40;
 const canvas = document.getElementById('mapCanvas');
 const ctx = canvas.getContext('2d');
-const gridWidth = canvas.width / 25;
 
 const drawGrid = () => {
     for (let x = 0; x <= canvas.width; x += tileSize) {

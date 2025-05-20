@@ -18,8 +18,44 @@ h1 {
   text-align: center;
 }
 
+.mapContainer {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+}
+
 canvas {           
   width: 1000px;
   height: 1000px;             
   border: 3px solid black; 
+}
+
+#tilePalette {
+  display: flex;
+  flex-direction: column;
+  margin-right: 20px;
+}
+
+.tile {
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  margin: 5px;
+  border: 1px solid white;
+}
+
+#tileGrass {
+  background-color: #1cc421;
+}
+
+#tileWater {
+    background-color: #1e42e1; /* Water tile color */
+}
+
+#tileSand {
+    background-color: #c2a85c; /* Sand tile color */
+}
+
+#tileRock {
+    background-color: #444d4d;
 }
