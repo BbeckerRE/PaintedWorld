@@ -58,3 +58,7 @@ canvas {
 #tileRock {
     background-color: #444d4d;
 }
+
+#eraser {
+  background-color: rgb(241, 166, 234);
+}

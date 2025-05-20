@@ -4,7 +4,7 @@ const tileColors = {
     tileGrass: '#1cc421',
     tileWater: '#1e42e1',
     tileSand: '#c2a85c',
-    tileRock: '#444d4d'
+    tileRock: '#444d4d',
 };
 
 // Get Drawing Context for Canvas
@@ -54,16 +54,24 @@ const mapArray = () => {
 
 mapArray();
 
+
 canvas.addEventListener('mousedown', event => {
-    if (event.target.id === 'mapCanvas') {
         let rect = canvas.getBoundingClientRect();
         let x = (event.clientX - rect.left) / tileSize;
         let y = (event.clientY - rect.top) / tileSize;
         let col = Math.floor(x);
         let row = Math.floor(y);
+
+        if (selectedTile === 'eraser') {
+        map[row][col] = null;
+        ctx.fillStyle = '#f5f5dc';
+        ctx.fillRect(col * tileSize, row * tileSize, tileSize, tileSize);
+        drawGrid();
+        } else if (selectedTile !== null) {
         map[row][col] = selectedTile;
         ctx.fillStyle = tileColors[selectedTile];
         ctx.fillRect(col * tileSize, row * tileSize, tileSize, tileSize);
+        drawGrid();
     }
 });
 
