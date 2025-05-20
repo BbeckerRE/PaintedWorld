@@ -1,5 +1,11 @@
 const map = [];
 const tileSize = 40;
+const tileColors = {
+    tileGrass: '#1cc421',
+    tileWater: '#1e42e1',
+    tileSand: '#c2a85c',
+    tileRock: '#444d4d'
+};
 
 // Get Drawing Context for Canvas
 const canvas = document.getElementById('mapCanvas');
@@ -28,3 +34,36 @@ ctx.fillStyle = '#f5f5dc';
 ctx.fillRect(0, 0, canvas.width, canvas.height);
 
 drawGrid();
+
+let selectedTile = null;
+
+tilePalette.addEventListener('mousedown', event => {
+    if (event.target.classList.contains('tile')) {
+        selectedTile = event.target.id;
+    }
+});
+
+
+
+const mapArray = () => {
+    for (let i = 0; i < 25; i++) {
+        let row = new Array(25).fill(null);
+        map.push(row);
+    }
+}
+
+mapArray();
+
+canvas.addEventListener('mousedown', event => {
+    if (event.target.id === 'mapCanvas') {
+        let rect = canvas.getBoundingClientRect();
+        let x = (event.clientX - rect.left) / tileSize;
+        let y = (event.clientY - rect.top) / tileSize;
+        let col = Math.floor(x);
+        let row = Math.floor(y);
+        map[row][col] = selectedTile;
+        ctx.fillStyle = tileColors[selectedTile];
+        ctx.fillRect(col * tileSize, row * tileSize, tileSize, tileSize);
+    }
+});
+
