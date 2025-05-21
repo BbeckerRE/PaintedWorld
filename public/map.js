@@ -1,10 +1,12 @@
 const map = [];
 const tileSize = 40;
+const colorPicker = document.getElementById('customColorPicker');
 const tileColors = {
     tileGrass: '#1cc421',
     tileWater: '#1e42e1',
     tileSand: '#c2a85c',
     tileRock: '#444d4d',
+    customTile: 'ff00ff'
 };
 
 // Get Drawing Context for Canvas
@@ -73,5 +75,11 @@ canvas.addEventListener('mousedown', event => {
         ctx.fillRect(col * tileSize, row * tileSize, tileSize, tileSize);
         drawGrid();
     }
+});
+
+colorPicker.addEventListener('input', event => {
+    const color = event.target.value;
+    tileColors['customTile'] = color;
+    selectedTile = 'customTile';
 });
 

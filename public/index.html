@@ -8,17 +8,29 @@
 <body>
     <h1>The Painted World</h1>
     <div class="mapContainer">
+
         <div id="tilePalette">
-            <h3 class="tilePalette">Tiles</h3>
-            <div class="tile" id="tileGrass"></div>
-            <div class="tile" id="tileWater"></div>
-            <div class="tile" id="tileSand"></div>
-            <div class="tile" id="tileRock"></div>
-            <div class="eraserContainer">
-                <h3 class="eraser">Eraser</h3>
+            <div class="tileSection">
+                <h3 class="tilePalette">Standard Tiles</h3>
+                <div class="tile" id="tileGrass"></div>
+                <div class="tile" id="tileWater"></div>
+                <div class="tile" id="tileSand"></div>
+                <div class="tile" id="tileRock"></div>
+            </div>
+
+
+            <div class ="tileSection">
+                <h3 class="tilePalette">Hex Colors</h3>
+                <input type="color" class="tile" id="customColorPicker" value="#ff00ff">
+            </div>
+
+            <div class="tileSection">
+                <h3 class="tilePalette">Eraser</h3>
                 <div class="tile" id="eraser"></div>
             </div>
+
         </div>
+
         <canvas id="mapCanvas" width="1000" height="1000"></canvas>
     </div>
     <script src="map.js"></script>

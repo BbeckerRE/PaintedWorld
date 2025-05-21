@@ -18,11 +18,6 @@ h1 {
   text-align: center;
 }
 
-h3.eraser, h3.tilePalette {
-  text-decoration: underline;
-  text-align: center;
-}
-
 .mapContainer {
   display: flex;
   flex-direction: row;
@@ -39,6 +34,8 @@ canvas {
   display: flex;
   flex-direction: column;
   margin-right: 20px;
+  align-items: center;
+  text-decoration: underline;
 }
 
 .tile {
@@ -46,6 +43,13 @@ canvas {
   height: 40px;
   cursor: pointer;
   margin: 5px;
+}
+
+.tileSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 20px;
 }
 
 #tileGrass {
@@ -67,3 +71,27 @@ canvas {
 #eraser {
   background-color: rgb(241, 166, 234);
 }
+
+#customTile {
+  background-color: #ff00ff;
+}
+
+input[type="color"].tile {
+  -webkit-appearance: none;
+  border: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  cursor: pointer;
+  background: none;
+}
+
+input[type="color"].tile::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+input[type="color"].tile::-webkit-color-swatch {
+  border: none;
+  border-radius: 0;
+}
+
