@@ -45,7 +45,6 @@ tilePalette.addEventListener('mousedown', event => {
     }
 });
 
-
 // Initializes the map Array
 const mapArray = () => {
     for (let i = 0; i < 25; i++) {
@@ -53,11 +52,9 @@ const mapArray = () => {
         map.push(row);
     }
 }
-
 mapArray();
 
-// Functionality for clicking tiles, placing them on the canvas, && erasing.
-canvas.addEventListener('mousedown', event => {
+function placeTileAt(event) {
         let rect = canvas.getBoundingClientRect();
         let x = (event.clientX - rect.left) / tileSize;
         let y = (event.clientY - rect.top) / tileSize;
@@ -75,7 +72,22 @@ canvas.addEventListener('mousedown', event => {
         ctx.fillRect(col * tileSize, row * tileSize, tileSize, tileSize);
         drawGrid();
     }
+};
+
+// Functionality for clicking tiles, placing them on the canvas, && erasing.
+let isDragging = false;
+canvas.addEventListener('mousedown', event => {
+        isDragging = true;
+        placeTileAt(event);
 });
+canvas.addEventListener('mousemove', event => {
+    if (isDragging === true) {
+        placeTileAt(event);
+    }
+});
+canvas.addEventListener('mouseup', () => isDragging = false);
+canvas.addEventListener('mouseleave', () => isDragging = false);
+
 
 colorPicker.addEventListener('input', event => {
     const color = event.target.value;
@@ -83,3 +95,8 @@ colorPicker.addEventListener('input', event => {
     selectedTile = 'customTile';
 });
 
+colorPicker.addEventListener('click', event => {
+    if (event.target.id === 'customColorPicker') {
+        selectedTile = 'customTile';
+    };
+});
