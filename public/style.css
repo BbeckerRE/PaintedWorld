@@ -73,7 +73,11 @@ canvas {
 }
 
 #customTile {
-  background-color: #ff00ff;
+  background-color: #00fbff;
+}
+
+#clearTile {
+  background-color: #f5f5dc;
 }
 
 input[type="color"].tile {

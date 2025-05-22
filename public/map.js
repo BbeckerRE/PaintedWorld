@@ -1,12 +1,13 @@
 const map = [];
 const tileSize = 40;
 const colorPicker = document.getElementById('customColorPicker');
+const clearTile = document.getElementById('clearTile');
 const tileColors = {
     tileGrass: '#1cc421',
     tileWater: '#1e42e1',
     tileSand: '#c2a85c',
     tileRock: '#444d4d',
-    customTile: 'ff00ff'
+    customTile: '#00fbff'
 };
 
 // Get Drawing Context for Canvas
@@ -47,11 +48,11 @@ tilePalette.addEventListener('mousedown', event => {
 
 // Initializes the map Array
 const mapArray = () => {
+    map.length = 0;
     for (let i = 0; i < 25; i++) {
-        let row = new Array(25).fill(null);
-        map.push(row);
+        map.push(new Array(25).fill(null));
     }
-}
+};
 mapArray();
 
 function placeTileAt(event) {
@@ -61,7 +62,7 @@ function placeTileAt(event) {
         let col = Math.floor(x);
         let row = Math.floor(y);
 
-        if (selectedTile === 'eraser') {
+        if (selectedTile === 'eraser' || event.shiftKey) {
         map[row][col] = null;
         ctx.fillStyle = '#f5f5dc';
         ctx.fillRect(col * tileSize, row * tileSize, tileSize, tileSize);
@@ -86,7 +87,7 @@ canvas.addEventListener('mousemove', event => {
     }
 });
 canvas.addEventListener('mouseup', () => isDragging = false);
-canvas.addEventListener('mouseleave', () => isDragging = false);
+//canvas.addEventListener('mouseleave', () => isDragging = false);
 
 
 colorPicker.addEventListener('input', event => {
@@ -99,4 +100,12 @@ colorPicker.addEventListener('click', event => {
     if (event.target.id === 'customColorPicker') {
         selectedTile = 'customTile';
     };
+});
+
+clearTile.addEventListener('click', () => {
+    map.length = 0;
+    mapArray();
+    ctx.fillStyle = '#f5f5dc';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    drawGrid();
 });
